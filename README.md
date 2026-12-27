@@ -1,60 +1,41 @@
+<div align="center">
+
 # Timed Maths Game
 
-A simple command-line game that tests your math skills under a time constraint.
+**A ten-question terminal arithmetic challenge that measures accuracy and completion time.**
 
-## Installation
+![Python](https://img.shields.io/badge/Python-CLI-3776AB?style=flat-square&logo=python&logoColor=white) ![Status](https://img.shields.io/badge/Project-Learning%20exercise-64748b?style=flat-square)
 
-To run the Timed Maths Game, you'll need to have Python 3 installed on your system. You can download the latest version of Python from the official website: [https://www.python.org/downloads/](https://www.python.org/downloads/)
+</div>
 
-Once you have Python installed, you can run the game by executing the following command in your terminal or command prompt:
+## What it demonstrates
 
-```
+- Random generation of addition, subtraction and multiplication problems.
+- Ten-question game loop with response checking.
+- Time measurement and final accuracy calculation.
+- Separation of problem generation through `q_generator()`.
+
+The timer measures the complete session; there is no enforced per-question deadline.
+
+## Run
+
+```bash
+git clone https://github.com/Kshitij2011-spec/Timed-Maths-Game.git
+cd Timed-Maths-Game
 python timed_maths_game.py
 ```
 
-## Usage
+Python 3 only.
 
-When you run the game, you'll be presented with a series of 10 math problems. Each problem will display an expression, and you'll need to enter the correct answer within the time limit.
+## Example output (illustrative)
 
-The game will keep track of your accuracy and the total time it took you to complete the 10 problems. At the end, it will display your final score.
-
-Here's an example of how the game might look:
-
-```
-Press Enter to start!
-----------------------
-Problem 1: 12 + 7 = 
-✅ Correct!
-Problem 2: 5 - 3 = 
-❌ Wrong! The correct answer was 2
-Problem 3: 8 * 4 = 
-✅ Correct!
+```text
+Problem 1: 12 + 7 = 19
+Correct!
 ...
-----------------------
-Nice work! You finished in 45.23 seconds with an accuracy of 80%
+Nice work! You finished in 45.23 seconds with an accuracy of 80%.
 ```
 
-## API
+## Engineering notes
 
-The `timed_maths_game.py` file contains the following functions:
-
-- `q_generator()`: Generates a random math expression and its correct answer.
-- `main()`: Runs the game loop, displaying the math problems and tracking the user's responses.
-
-## Contributing
-
-If you'd like to contribute to the Timed Maths Game, feel free to submit a pull request on the project's GitHub repository. Before submitting your changes, please make sure to run the tests and ensure that your code follows the project's coding style.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Testing
-
-To run the tests for the Timed Maths Game, you can use the built-in `unittest` module in Python. Create a new file called `test_timed_maths_game.py` and add your test cases. Then, run the tests using the following command:
-
-```
-python -m unittest test_timed_maths_game
-```
-
-Make sure all tests pass before submitting your changes.
+[timed_maths_game.py](timed_maths_game.py) uses generated arithmetic expressions with `eval`. The generated operands and operators are controlled by the program; a better exercise would replace `eval` with an explicit operator mapping. Automated tests are not currently documented.
